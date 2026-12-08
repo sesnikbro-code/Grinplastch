@@ -1,6 +1,6 @@
 /* Offline support: network first, so a new version shows up on the next open; the saved copy is used only offline.
    Also receives what is shared to the app (share target): a contact, or a quote as a PDF file, a picture or text, and hands it to the page. */
-const SHELL = 'gp-shell-v9';
+const SHELL = 'gp-shell-v10';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).catch(() => {}).then(() => self.skipWaiting()));
@@ -31,4 +31,9 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET' || url.origin !== location.origin) return;
   e.respondWith(fetch(req).then((r) => { if (r.ok) { const copy = r.clone(); caches.open(SHELL).then((c) => c.put(req, copy)); } return r; })
     .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match('index.html'))));
+});
+// a tap on a calendar reminder brings the app up (or opens it)
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((cs) => { const c = cs.find((x) => 'focus' in x); return c ? c.focus() : self.clients.openWindow('./'); }));
 });
