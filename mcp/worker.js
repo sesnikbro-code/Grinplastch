@@ -2,7 +2,7 @@
 // הכתובת: https://<worker>/<מפתח-הסנכרון>. אין כאן סודות שמורים: בלי המפתח בכתובת, הסקריפט של גוגל דוחה כל בקשה.
 // כל הכלים מסומנים ככאלה שמשנים נתונים, כדי ש-Claude יבקש אישור לפני כל קריאה.
 
-const SYNC_URL_DEFAULT = 'https://script.google.com/macros/s/AKfycbxVV4CSFdIxwrP-dIBJL_EmjUPxGogWes_7m6mID04lIqjisO0tyirpjostAAJoeBRSqQ/exec';
+const SYNC_URL_DEFAULT = 'https://script.google.com/macros/s/AKfycbxF_M-eB2cA8OQYKuu9EUZekAZtXlW1pzYV5zcNhrWpfZgE1Qv6cO8mEhF4ju9IlsAWpw/exec';
 const COLS = ['quotes', 'clients', 'expenses', 'todos', 'notes', 'events', 'settings'];
 const PREFIX = { quotes: 'q', clients: 'c', expenses: 'x', todos: 't', notes: 'n', events: 'e' };
 const STATUS = 'pending=ממתינה, approved=אושרה, rejected=לא אושרה, paid=שולמה ונסגרה, cancelled=בוטלה';

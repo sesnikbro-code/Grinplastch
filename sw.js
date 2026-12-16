@@ -1,6 +1,6 @@
 /* Offline support: network first, so a new version shows up on the next open; the saved copy is used only offline.
    Also receives what is shared to the app (share target): a contact, or a quote as a PDF file, a picture or text, and hands it to the page. */
-const SHELL = 'gp-shell-v10';
+const SHELL = 'gp-shell-v11';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).catch(() => {}).then(() => self.skipWaiting()));
