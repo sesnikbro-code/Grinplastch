@@ -21,5 +21,10 @@
         { "name": "doc", "accept": ["application/pdf", ".pdf", "image/jpeg", "image/png", "image/webp"] }
       ]
     }
-  }
+  },
+  "shortcuts": [
+    {"name": "הצעה חדשה", "url": "./?go=new", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "עבודה מזדמנת", "url": "./?go=jobs", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "הוצאה", "url": "./?go=expenses", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]}
+  ]
 }
